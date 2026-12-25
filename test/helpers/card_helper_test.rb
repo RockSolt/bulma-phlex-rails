@@ -32,7 +32,7 @@ module BulmaPhlex
       end
 
       def test_turbo_frame_content_when_rails_available
-        component = BulmaPhlex::Card.new do |card|
+        component = BulmaPhlex::Card.with_content do |card|
           card.turbo_frame_content("my-frame", src: "/some-path")
         end
         output = render(component)
@@ -54,7 +54,7 @@ module BulmaPhlex
       def test_uses_configured_pending_icon
         BulmaPhlex.config.icons.turbo_frame_pending = "custom-loading-icon"
 
-        component = BulmaPhlex::Card.new do |card|
+        component = BulmaPhlex::Card.with_content do |card|
           card.turbo_frame_content("my-frame")
         end
 
@@ -64,7 +64,7 @@ module BulmaPhlex
       def test_pending_icon_option_overrides_configuration
         BulmaPhlex.config.icons.turbo_frame_pending = "configured-loading-icon"
 
-        component = BulmaPhlex::Card.new do |card|
+        component = BulmaPhlex::Card.with_content do |card|
           card.turbo_frame_content("my-frame", pending_icon: "custom-loading-icon")
         end
 

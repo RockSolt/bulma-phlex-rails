@@ -11,7 +11,7 @@ module BulmaPhlex
         rows = [TestRecord.new(1, 123.45),
                 TestRecord.new(2, 678.90)]
 
-        component = BulmaPhlex::Table.new(rows) do |table|
+        component = BulmaPhlex::Table.with_content(rows) do |table|
           table.column "ID", &:id
           table.amount_column "Amount", &:amount
         end

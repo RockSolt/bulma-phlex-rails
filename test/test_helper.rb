@@ -13,6 +13,7 @@ end
 module Turbo; end
 
 $LOAD_PATH.unshift File.expand_path("../lib", __dir__)
+require "rails"
 require "bulma-phlex-rails"
 require "minitest/autorun"
 require "nokogiri"

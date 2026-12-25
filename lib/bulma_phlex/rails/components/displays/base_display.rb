@@ -25,7 +25,7 @@ module BulmaPhlex
 
       def view_template
         form_field_options = @options.slice(*FORM_FIELD_OPTIONS)
-        BulmaPhlex::FormField(**form_field_options) do |field|
+        render BulmaPhlex::FormField.new(**form_field_options) do |field|
           field.label { label(class: "label") { label_text } }
           field.control { control_content }
         end

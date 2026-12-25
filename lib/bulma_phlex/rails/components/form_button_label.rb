@@ -7,10 +7,11 @@ module BulmaPhlex
     # The FormButtonLabel component handles the block content for buttons within forms, allowing
     # icons to be included on either side of the button text.
     class FormButtonLabel < BulmaPhlex::Base
-      def initialize(value, icon_left: nil, icon_right: nil)
+      def initialize(value, icon_left: nil, icon_right: nil, &optional_label_block)
         @value = value
         @icon_left = icon_left
         @icon_right = icon_right
+        with_content(&optional_label_block) if optional_label_block
       end
 
       def view_template(&)
