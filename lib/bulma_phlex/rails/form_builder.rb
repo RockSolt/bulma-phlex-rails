@@ -43,10 +43,10 @@ module BulmaPhlex
       def file_field(method, options = {})
         opts, comp_opts, field_options = parse_file_field_options(options)
 
-        BulmaPhlex::FormField.new(**field_options) do |f|
+        BulmaPhlex::FormField.with_content(**field_options) do |f|
           f.label { label(method).html_safe } unless options.delete(:suppress_label)
           f.control do
-            BulmaPhlex::FileUpload.new(**comp_opts) do |data_attributes|
+            BulmaPhlex::FileUpload.with_content(**comp_opts) do |data_attributes|
               opts[:data] = (opts[:data] || {}).merge(data_attributes) if data_attributes
               super(method, opts)
             end.render_in(@template)
@@ -151,7 +151,7 @@ module BulmaPhlex
         options = options.dup
         options[:class] = Array.wrap(options[:class]) << BulmaPhlex::Button.classes_for(**extract_button_options!(options))
 
-        FormField.new do
+        FormField.with_content do
           super(value, options)
         end.render_in(@template)
       end
@@ -164,7 +164,7 @@ module BulmaPhlex
 
         button_opts, field_opts, icon_opts = parse_button_options(options)
 
-        FormField.new(**field_opts) do
+        FormField.with_content(**field_opts) do
           super(value, button_opts) do |value_from_delivered|
             FormButtonLabel.new(value_from_delivered, **icon_opts, &).render_in(@template)
           end
@@ -195,7 +195,8 @@ module BulmaPhlex
         columns = @template.capture(&)
         @columns_flag = false
 
-        BulmaPhlex::Columns.new(minimum_breakpoint:, multiline:, gap:, centered:, vcentered:, **html_attributes) do
+        BulmaPhlex::Columns.with_content(minimum_breakpoint:, multiline:, gap:, centered:, vcentered:,
+                                         **html_attributes) do
           @template.concat(columns)
         end.render_in(@template)
       end
@@ -226,8 +227,8 @@ module BulmaPhlex
         cells = @template.capture(&)
         @grid_flag = false
 
-        BulmaPhlex::Grid.new(fixed_columns:, auto_count:, minimum_column_width:, gap:, column_gap:, row_gap:,
-                             **html_attributes) do
+        BulmaPhlex::Grid.with_content(fixed_columns:, auto_count:, minimum_column_width:, gap:, column_gap:, row_gap:,
+                                      **html_attributes) do
           @template.concat(cells)
         end.render_in(@template)
       end
@@ -240,7 +241,7 @@ module BulmaPhlex
 
         form_field_options = extract_field_options!(options)
 
-        form_field = FormField.new(**form_field_options) do |f|
+        form_field = FormField.with_content(**form_field_options) do |f|
           f.label { label(method).html_safe } unless options.delete(:suppress_label)
           f.control { delivered.call(method, options) }
         end

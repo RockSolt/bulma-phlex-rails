@@ -33,9 +33,9 @@ module BulmaPhlex
         (@_block_display_options ||= BlockDisplayOptions.new).push(block_options)
 
         if @_block_display_options.column?
-          render BulmaPhlex::Columns.new(**@_block_display_options.column_options, &)
+          render BulmaPhlex::Columns.with_content(**@_block_display_options.column_options, &)
         elsif @_block_display_options.grid?
-          render BulmaPhlex::Grid.new(**@_block_display_options.grid_options, &)
+          render BulmaPhlex::Grid.with_content(**@_block_display_options.grid_options, &)
         else
           yield
         end
