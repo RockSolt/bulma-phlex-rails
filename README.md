@@ -463,6 +463,72 @@ render BulmaPhlex::Table.new(invoices) do |table|
 end
 ```
 
+## Standalone Components
+
+These components are provided by this gem independently of the form builder and extensions to existing `bulma-phlex` components.
+
+### Modal Frame
+
+`BulmaPhlex::ModalFrame` loads content into a Bulma modal using a Turbo Frame. The target page only needs a matching Turbo Frame wrapper; it does not need modal-specific markup or close actions.
+
+#### Required CSS
+
+This library does not include any CSS. For the Modal Frame to render correctly, manually add the following rule to your application's stylesheet:
+
+```css
+.modal-content.container {
+  width: calc(100% - 2 * var(--bulma-modal-content-margin-mobile));
+}
+```
+
+#### Usage
+
+Render the component once in your page or layout, and target its frame from a link:
+
+```ruby
+render BulmaPhlex::ModalFrame.new
+
+a(href: new_invoice_path, data: { turbo_frame: "modal" }) do
+  "New Invoice"
+end
+```
+
+In the target view, wrap the content in a Turbo Frame with the same ID. In a Phlex view, include `Phlex::Rails::Helpers::TurboFrameTag` to use `turbo_frame_tag`:
+
+```ruby
+turbo_frame_tag("modal") do
+  h1(class: "title") { "New Invoice" }
+  # Render your form or other content here.
+  a(href: invoices_path, class: "button") { "Cancel" }
+end
+```
+
+The modal opens automatically when the frame finishes loading. It closes when:
+
+- A form inside it submits successfully via Turbo. Unsuccessful submissions leave the modal open.
+- Any link inside it is clicked. Navigation is prevented, so a normal link can serve as a Cancel button.
+- The background or close button is clicked.
+- The Escape key is pressed.
+
+Closing the modal clears its frame content.
+
+#### Options
+
+- `frame_id`: The first positional argument, defaulting to `"modal"`. Use the same ID for the component, the link's `data-turbo-frame`, and the target view's Turbo Frame wrapper.
+- `constrain_from:`, `max_width:`, and `fluid:`: Forwarded to `BulmaPhlex::Container` to control the modal content's sizing. Defaults are `nil`, `nil`, and `false`, respectively.
+
+For example, use a custom frame ID and constrain the container's maximum width:
+
+```ruby
+render BulmaPhlex::ModalFrame.new("invoice_modal", max_width: :desktop)
+
+a(href: new_invoice_path, data: { turbo_frame: "invoice_modal" }) do
+  "New Invoice"
+end
+```
+
+The target view must then use `turbo_frame_tag("invoice_modal")`.
+
 ## Development
 
 After checking out the repo, run `bundle install` to install dependencies. Then, run `rake test` to run the tests.

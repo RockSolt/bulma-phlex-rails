@@ -9,6 +9,7 @@ AllCops:
 
 Lint/MissingSuper:
   Exclude:
+    - lib/bulma_phlex/components/**/*.rb
     - lib/bulma_phlex/rails/components/**/*.rb
 
 Metrics/ClassLength:
