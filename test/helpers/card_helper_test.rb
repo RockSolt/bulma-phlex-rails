@@ -5,6 +5,8 @@ require "test_helper"
 module BulmaPhlex
   module Rails
     class CardHelperTest < ComponentTestCase
+      include TurboFrameTagMock
+
       def setup
         @icons = BulmaPhlex.config.icons
         @original_pending_icon = @icons.turbo_frame_pending
@@ -12,23 +14,6 @@ module BulmaPhlex
 
       def teardown
         @icons.turbo_frame_pending = @original_pending_icon
-      end
-
-      # mostly this tests that the content gets included, it is not concerned with testing
-      # the turbo_frame_tag itself
-      module TurboFrameTagMock
-        def turbo_frame_tag(*ids, src: nil, _target: nil, **_attributes, &content)
-          <<~HTML.html_safe
-            <turbo-frame id="#{ids.join(" ")}" src="#{src}">
-                  #{content.call}
-            </turbo-frame>
-          HTML
-        end
-      end
-
-      # each call to `view_context` returns a new instance, so extend it here
-      def view_context
-        controller.view_context.extend(TurboFrameTagMock)
       end
 
       def test_turbo_frame_content_when_rails_available
