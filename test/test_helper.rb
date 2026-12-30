@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+SimpleCov.start
+
 # Suppress Phlex-related 'method redefined' warnings
 module Warning
   def self.warn(msg)
