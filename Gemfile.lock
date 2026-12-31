@@ -3,7 +3,7 @@ PATH
   specs:
     bulma-phlex-rails (0.10.0)
       actionpack (>= 7.2)
-      bulma-phlex (>= 0.19.0)
+      bulma-phlex (>= 0.20.0)
       phlex-rails (>= 2.4)
       railties (>= 7.2)
 
@@ -49,20 +49,20 @@ GEM
     base64 (0.3.0)
     bigdecimal (4.1.4)
     builder (3.3.0)
-    bulma-phlex (0.19.0)
+    bulma-phlex (0.20.0)
       phlex (>= 2.4.4)
     concurrent-ruby (1.3.8)
     connection_pool (3.0.3)
     crass (1.0.10)
-    difftastic (0.8.0)
+    difftastic (0.9.0)
       pretty_please
-    difftastic (0.8.0-aarch64-linux)
+    difftastic (0.9.0-aarch64-linux)
       pretty_please
-    difftastic (0.8.0-arm64-darwin)
+    difftastic (0.9.0-arm64-darwin)
       pretty_please
-    difftastic (0.8.0-x86_64-darwin)
+    difftastic (0.9.0-x86_64-darwin)
       pretty_please
-    difftastic (0.8.0-x86_64-linux)
+    difftastic (0.9.0-x86_64-linux)
       pretty_please
     dispersion (0.2.0)
       prism
@@ -87,8 +87,8 @@ GEM
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
-    minitest-difftastic (0.2.1)
-      difftastic (~> 0.6)
+    minitest-difftastic (0.3.0)
+      difftastic (~> 0.9)
     nokogiri (1.20.0-aarch64-linux-gnu)
       racc (~> 1.4)
     nokogiri (1.20.0-aarch64-linux-musl)
@@ -170,7 +170,7 @@ GEM
     refract (2.0.0)
       prism (>= 1.0)
       zeitwerk
-    regexp_parser (2.14.0)
+    regexp_parser (2.14.2)
     reline (0.8.0)
       io-console (~> 0.9)
     rubocop (1.93.0)
@@ -189,7 +189,7 @@ GEM
       parser (>= 3.3.7.2)
       prism (>= 1.7)
       racc
-    rubocop-minitest (0.42.0)
+    rubocop-minitest (0.42.1)
       lint_roller (~> 1.1)
       rubocop (>= 1.89.0, < 2.0)
       rubocop-ast (>= 1.38.0, < 2.0)
@@ -241,16 +241,16 @@ CHECKSUMS
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
   builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
-  bulma-phlex (0.19.0) sha256=b832305bc5ced6e564d8f2b60f452ad6409db09a3285dd7bdb5547b7061c3c90
+  bulma-phlex (0.20.0) sha256=7b3f55a5d21afd1453e736bff57cb73a66ff0a259c493ed313a40615fc0522fa
   bulma-phlex-rails (0.10.0)
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
   crass (1.0.10) sha256=2265b74cc2ed5ebce23a0253fc51041ed37049bd48ad9669d330fd1b036306f1
-  difftastic (0.8.0) sha256=09bfb93be6b22a753d5c972db598cfc733907f6085b6d9fe8ac76c420ef233f3
-  difftastic (0.8.0-aarch64-linux) sha256=e79f439de7b68dccee4ea9865c0acc342ac5961bf218b7aa3c75b1362e9b46b4
-  difftastic (0.8.0-arm64-darwin) sha256=49dc3ef5cba13457d7dcd267356bb89c9612116702fffa860f4365c1b07df578
-  difftastic (0.8.0-x86_64-darwin) sha256=35defa1f13f47e91251c20cea917434e76ea2248f4ba5db2b87eb96d7bcc6140
-  difftastic (0.8.0-x86_64-linux) sha256=9c384dd9d2395b2b1b388922e1745f1472d19c4b3af9f83c0d22b30f6619208f
+  difftastic (0.9.0) sha256=e67f956171dd4282834a36c61455d0f0fd7be714036d59fea276b8ffc3b52857
+  difftastic (0.9.0-aarch64-linux) sha256=8ae8cf442f39942d7120c8744210aa8d3bebdc493166073ecb95e9e5f8d3269e
+  difftastic (0.9.0-arm64-darwin) sha256=a342b5a4da8bc7d64e25092a250afe96bb07ac3e37986ee768b5a761f77e9bd1
+  difftastic (0.9.0-x86_64-darwin) sha256=200d810b5503c9a902a4e513e7fc2a6496a69d1759cd1925317148c3718585a9
+  difftastic (0.9.0-x86_64-linux) sha256=b6a1cba182c9994a52d0f394a73ed0ddd6980f4aab9e1d3180f3b68632a267f3
   dispersion (0.2.0) sha256=64a375f82197b50633b55250d5eac976c412b7c28a7f8cbf8b5f74ced1aaf362
   drb (2.3.2) sha256=14c535ddc25c0a3eebace5b61d30697bd55762d6accf53fa95bca18109e318ef
   erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
@@ -264,7 +264,7 @@ CHECKSUMS
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
   loofah (2.25.3) sha256=545f14eef0cc2a7de80df560530d593232b7c07e515c5c4e37532d9cb5b0185c
   minitest (6.1.0) sha256=ff373595aa8888631e8a5463986a76b3845346ae6d7fa46e139c1633d418076e
-  minitest-difftastic (0.2.1) sha256=fc2c6e01cd839371772ed08604c9ce7b1567ee262e9dd4fef7d78665d1a99c45
+  minitest-difftastic (0.3.0) sha256=5c694623f6c412a3baba3c3cce9f64b54f4781acfd9adf9df35b72b5acd81084
   nokogiri (1.20.0-aarch64-linux-gnu) sha256=373f9d2e4cae6369758d952cde1b148152d1f154870a8e0ca9e7d642c02dab26
   nokogiri (1.20.0-aarch64-linux-musl) sha256=938630a907919a08f255e8781bed570ee63cc4bc8facfd2037e432d64d1da411
   nokogiri (1.20.0-arm-linux-gnu) sha256=a0e279c9489d0cbc034765fd6ca4ec13828c31fca915c64e3b31e8d02edc3e40
@@ -301,11 +301,11 @@ CHECKSUMS
   rbs (4.4.1) sha256=8a2a1d5c601d2e20561d3a9925a9eb8cdca6480fde5b6ed022e4c325cf3c539a
   rdoc (8.2.0) sha256=c5dd59a5bec8d5eb2fda9e1de9fa9613576039ee42eaf73d209e2fb6cc67d70c
   refract (2.0.0) sha256=8832f6ba234a77f5a4bbd3777aa99803897a9d8712595f82b0c18db2494d8c3f
-  regexp_parser (2.14.0) sha256=60e5a6d8b164c8d679f4526682ebcba51d6c8e2cd0f372d2999885d46704c476
+  regexp_parser (2.14.2) sha256=a4b88f2b4b13ecdda4d5a508abcb509cf7ae1bb0a9a09c38e6aef2bb160e140b
   reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
   rubocop (1.93.0) sha256=cb675628d17fe21dfab42f84848040ca2785c22ee4df41c888bfc404f3e74684
   rubocop-ast (1.54.0) sha256=11f7cadec54e593e905b1bb78f2b28bdd4b8e13b34cb82fe49c876e3dd5008c1
-  rubocop-minitest (0.42.0) sha256=615c13411c007156900940b3f75dac9cd04d8e0a5ec07c45ef1b317ce3d206af
+  rubocop-minitest (0.42.1) sha256=d0788834e00ff68e41b92e1cc6c92825ca9f17cb639719ed7cd3c43f04b18083
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
   simplecov (1.4.0) sha256=117ba07643c5f3a26faa127ef622740c0f07c07c11c132d53fc9c26512376bf4
