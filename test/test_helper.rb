@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "simplecov"
 SimpleCov.start
 
 # Suppress Phlex-related 'method redefined' warnings

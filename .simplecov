@@ -9,5 +9,5 @@ SimpleCov.configure do
 
   enable_coverage :branch
 
-  cover "#{__dir__}/lib/**/*.rb"
+  cover "lib/**/*.rb"
 end
