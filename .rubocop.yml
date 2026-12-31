@@ -5,7 +5,11 @@ AllCops:
   NewCops: enable
   SuggestExtensions:
     rubocop-rake: false
-  TargetRubyVersion: 3.3
+  TargetRubyVersion: 3.4
+
+# remove this when support for 3.3 is dropped
+Gemspec/RequiredRubyVersion:
+  Enabled: false
 
 Lint/MissingSuper:
   Exclude:
