@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-SimpleCov.start do
-  add_filter "/test/"
-  add_filter "/version.rb"
-  add_filter "/engine.rb"
-  add_filter "/lib/bulma-phlex-rails.rb"
-  add_filter "/lib/bulma_phlex/rails.rb"
+SimpleCov.configure do
+  skip "/test/"
+  skip "/version.rb"
+  skip "/engine.rb"
+  skip "/lib/bulma-phlex-rails.rb"
+  skip "/lib/bulma_phlex/rails.rb"
 
   enable_coverage :branch
 
-  track_files "#{__dir__}/lib/**/*.rb"
+  cover "lib/**/*.rb"
 end

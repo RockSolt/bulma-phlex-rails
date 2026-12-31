@@ -3,9 +3,7 @@
 require "bundler/gem_tasks"
 require "minitest/test_task"
 
-Minitest::TestTask.create do |t|
-  t.test_prelude = 'require "simplecov"; SimpleCov.start'
-end
+Minitest::TestTask.create
 
 require "rubocop/rake_task"
 
